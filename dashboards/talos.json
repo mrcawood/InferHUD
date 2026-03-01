@@ -1,0 +1,203 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [
+    {"title": "Glance", "url": "/d/inferhud-glance", "type": "link", "icon": "dashboard"},
+    {"title": "Overview", "url": "/d/inferhud-overview", "type": "link", "icon": "dashboard"},
+    {"title": "GPU Detail", "url": "/d/inferhud-gpu-detail", "type": "link", "icon": "dashboard"}
+  ],
+  "description": "Single-GPU Talos appliance (AMD 7900 XTX). Default: Last 24h.",
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "Last 24h",
+      "fieldConfig": {
+        "defaults": {"max": 1, "min": 0, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "percentunit"},
+        "overrides": []
+      },
+      "gridPos": {"h": 4, "w": 4, "x": 0, "y": 0},
+      "id": 1,
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "textMode": "value"},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_utilization_ratio{gpu_index=\"0\",source!=\"stub\"}", "refId": "A"}],
+      "title": "Utilization",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 75}, {"color": "red", "value": 85}]},
+          "unit": "celsius"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 4, "w": 4, "x": 4, "y": 0},
+      "id": 2,
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "textMode": "value"},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_temperature_celsius{gpu_index=\"0\",source!=\"stub\"}", "refId": "A"}],
+      "title": "Temperature °C",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 284}, {"color": "red", "value": 320}]},
+          "unit": "watt"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 4, "w": 4, "x": 8, "y": 0},
+      "id": 3,
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "textMode": "value"},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_power_watts{gpu_index=\"0\",source!=\"stub\"}", "refId": "A"}],
+      "title": "Power (W)",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {
+        "defaults": {
+          "max": 100,
+          "min": 0,
+          "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 80}, {"color": "red", "value": 90}]},
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 4, "w": 4, "x": 12, "y": 0},
+      "id": 4,
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "textMode": "value"},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_power_watts{gpu_index=\"0\",source!=\"stub\"}/355*100", "refId": "A"}],
+      "title": "Power % TDP (355W)",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {
+        "defaults": {
+          "max": 1,
+          "min": 0,
+          "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 0.7}, {"color": "red", "value": 0.85}]},
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 4, "w": 4, "x": 16, "y": 0},
+      "id": 5,
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "textMode": "value"},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_vram_used_bytes{gpu_index=\"0\",source!=\"stub\"}/inferhud_gpu_vram_total_bytes{gpu_index=\"0\",source!=\"stub\"}", "refId": "A"}],
+      "title": "VRAM %",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "of 24 GiB",
+      "fieldConfig": {
+        "defaults": {"unit": "decbytes", "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 18038862643}, {"color": "red", "value": 21904333509}]}},
+        "overrides": []
+      },
+      "gridPos": {"h": 4, "w": 4, "x": 20, "y": 0},
+      "id": 6,
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "textMode": "value"},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_vram_used_bytes{gpu_index=\"0\",source!=\"stub\"}", "refId": "A"}],
+      "title": "VRAM Used / 24 GiB",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "When hwmon exposes fan1_input",
+      "fieldConfig": {"defaults": {"unit": "rpm", "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "overrides": []},
+      "gridPos": {"h": 4, "w": 4, "x": 0, "y": 4},
+      "id": 11,
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "textMode": "value"},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_fan_speed_rpm{gpu_index=\"0\",source!=\"stub\"}", "refId": "A"}],
+      "title": "Fan Speed (RPM)",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "Core clock when hwmon exposes freq1_input",
+      "fieldConfig": {"defaults": {"unit": "none", "decimals": 1, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "overrides": []},
+      "gridPos": {"h": 4, "w": 4, "x": 4, "y": 4},
+      "id": 12,
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "textMode": "value"},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_core_clock_hz{gpu_index=\"0\",source!=\"stub\"}/1e6", "refId": "A"}],
+      "title": "Core (MHz)",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "Memory clock when hwmon exposes freq2_input",
+      "fieldConfig": {"defaults": {"unit": "none", "decimals": 1, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "overrides": []},
+      "gridPos": {"h": 4, "w": 4, "x": 8, "y": 4},
+      "id": 13,
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "textMode": "value"},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_mem_clock_hz{gpu_index=\"0\",source!=\"stub\"}/1e6", "refId": "A"}],
+      "title": "Mem (MHz)",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {}, "overrides": []},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+      "id": 7,
+      "options": {"legend": {"showLegend": true}},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_utilization_ratio{gpu_index=\"0\",source!=\"stub\"}", "legendFormat": "Utilization", "refId": "A"}],
+      "title": "GPU Utilization (24h)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {
+        "defaults": {"thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 75}, {"color": "red", "value": 85}]}, "unit": "celsius"},
+        "overrides": []
+      },
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "id": 8,
+      "options": {"legend": {"showLegend": true}},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_temperature_celsius{gpu_index=\"0\",source!=\"stub\"}", "legendFormat": "Temperature", "refId": "A"}],
+      "title": "GPU Temperature (24h)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "watt"}, "overrides": []},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 16},
+      "id": 9,
+      "options": {"legend": {"showLegend": true}},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_power_watts{gpu_index=\"0\",source!=\"stub\"}", "legendFormat": "Power", "refId": "A"}],
+      "title": "GPU Power (24h)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {
+        "defaults": {"max": 1, "min": 0, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 0.7}, {"color": "red", "value": 0.85}]}, "unit": "percentunit"},
+        "overrides": []
+      },
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 16},
+      "id": 10,
+      "options": {"legend": {"showLegend": true}},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_vram_used_bytes{gpu_index=\"0\",source!=\"stub\"}/inferhud_gpu_vram_total_bytes{gpu_index=\"0\",source!=\"stub\"}", "legendFormat": "VRAM", "refId": "A"}],
+      "title": "VRAM Usage (24h)",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": ["inferhud", "talos"],
+  "templating": {"list": []},
+  "time": {"from": "now-24h", "to": "now"},
+  "timepicker": {},
+  "timezone": "",
+  "title": "InferHUD Talos",
+  "uid": "inferhud-talos",
+  "version": 0,
+  "weekStart": ""
+}

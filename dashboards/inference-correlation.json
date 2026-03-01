@@ -1,0 +1,72 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {}, "overrides": []},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "id": 1,
+      "options": {"legend": {"showLegend": true}},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_power_watts{host=~\"$host\",gpu_index=~\"$gpu_index\",source!=\"stub\"}", "legendFormat": "Power GPU {{gpu_index}}", "refId": "A"}],
+      "title": "GPU Power",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "bytes"}, "overrides": []},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "id": 2,
+      "options": {"legend": {"showLegend": true}},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_vram_used_bytes{host=~\"$host\",gpu_index=~\"$gpu_index\",source!=\"stub\"}", "legendFormat": "VRAM GPU {{gpu_index}}", "refId": "A"}],
+      "title": "VRAM Used",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"h": 4, "w": 24, "x": 0, "y": 8},
+      "id": 3,
+      "options": {"content": "**Inference Correlation (Placeholder)**\n\nWhen the inference gateway exposes inferhud_infer_tokens_per_second, inferhud_infer_queue_depth, and inferhud_infer_active_model, add panels to correlate GPU power vs tokens/sec, VRAM vs model load/unload, and contention (high util + rising queue depth).", "mode": "markdown"},
+      "title": "",
+      "type": "text"
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": ["inferhud", "inference"],
+  "templating": {
+    "list": [
+      {
+        "name": "host",
+        "type": "query",
+        "datasource": {"type": "prometheus", "uid": "prometheus"},
+        "query": "label_values(inferhud_gpu_utilization_ratio{source!=\"stub\"}, host)",
+        "includeAll": true,
+        "label": "Host",
+        "current": {"selected": true, "text": "All", "value": "$__all"}
+      },
+      {
+        "name": "gpu_index",
+        "type": "query",
+        "datasource": {"type": "prometheus", "uid": "prometheus"},
+        "query": "label_values(inferhud_gpu_utilization_ratio{host=~\"$host\",source!=\"stub\"}, gpu_index)",
+        "includeAll": true,
+        "label": "GPU",
+        "current": {"selected": true, "text": "All", "value": "$__all"}
+      }
+    ]
+  },
+  "time": {"from": "now-24h", "to": "now"},
+  "timepicker": {},
+  "timezone": "",
+  "title": "Inference Correlation",
+  "uid": "inferhud-inference-correlation",
+  "version": 0,
+  "weekStart": ""
+}

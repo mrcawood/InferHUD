@@ -1,0 +1,86 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [
+    {"title": "Overview", "url": "/d/inferhud-overview", "type": "link", "icon": "dashboard"},
+    {"title": "GPU Detail", "url": "/d/inferhud-gpu-detail", "type": "link", "icon": "dashboard"},
+    {"title": "Inference Correlation", "url": "/d/inferhud-inference-correlation", "type": "link", "icon": "dashboard"}
+  ],
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"max": 1, "min": 0, "unit": "percentunit"}, "overrides": []},
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0},
+      "id": 1,
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_utilization_ratio{host=~\"$host\",gpu_index=~\"$gpu_index\",source!=\"stub\"}", "legendFormat": "GPU {{gpu_index}}", "refId": "A"}],
+      "title": "GPU Utilization",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "celsius"}, "overrides": []},
+      "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0},
+      "id": 2,
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_temperature_celsius{host=~\"$host\",gpu_index=~\"$gpu_index\",source!=\"stub\"}", "legendFormat": "GPU {{gpu_index}}", "refId": "A"}],
+      "title": "GPU Temperature",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "watt"}, "overrides": []},
+      "gridPos": {"h": 4, "w": 6, "x": 12, "y": 0},
+      "id": 3,
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_power_watts{host=~\"$host\",gpu_index=~\"$gpu_index\",source!=\"stub\"}", "legendFormat": "GPU {{gpu_index}}", "refId": "A"}],
+      "title": "GPU Power",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "bytes"}, "overrides": []},
+      "gridPos": {"h": 4, "w": 6, "x": 18, "y": 0},
+      "id": 4,
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_vram_used_bytes{host=~\"$host\",gpu_index=~\"$gpu_index\",source!=\"stub\"}", "legendFormat": "GPU {{gpu_index}}", "refId": "A"}],
+      "title": "VRAM Used",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {}, "overrides": []},
+      "gridPos": {"h": 8, "w": 24, "x": 0, "y": 4},
+      "id": 5,
+      "options": {"legend": {"showLegend": true, "placement": "bottom"}},
+      "targets": [
+        {"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_utilization_ratio{host=~\"$host\",gpu_index=~\"$gpu_index\",source!=\"stub\"}", "legendFormat": "Util GPU {{gpu_index}}", "refId": "A"},
+        {"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_temperature_celsius{host=~\"$host\",gpu_index=~\"$gpu_index\",source!=\"stub\"}", "legendFormat": "Temp GPU {{gpu_index}}", "refId": "B"},
+        {"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_power_watts{host=~\"$host\",gpu_index=~\"$gpu_index\",source!=\"stub\"}", "legendFormat": "Power GPU {{gpu_index}}", "refId": "C"}
+      ],
+      "title": "GPU Util / Temp / Power (24h)",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": ["inferhud", "glance"],
+  "templating": {
+    "list": [
+      {"name": "host", "type": "query", "datasource": {"type": "prometheus", "uid": "prometheus"}, "query": "label_values(inferhud_gpu_utilization_ratio{source!=\"stub\"}, host)", "includeAll": true, "label": "Host", "current": {"selected": true, "text": "All", "value": "$__all"}},
+      {"name": "gpu_index", "type": "query", "datasource": {"type": "prometheus", "uid": "prometheus"}, "query": "label_values(inferhud_gpu_utilization_ratio{host=~\"$host\",source!=\"stub\"}, gpu_index)", "includeAll": true, "label": "GPU", "current": {"selected": true, "text": "All", "value": "$__all"}}
+    ]
+  },
+  "time": {"from": "now-24h", "to": "now"},
+  "timepicker": {},
+  "timezone": "",
+  "title": "InferHUD Glance",
+  "uid": "inferhud-glance",
+  "version": 0,
+  "weekStart": ""
+}
