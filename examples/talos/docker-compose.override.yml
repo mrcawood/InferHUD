@@ -1,0 +1,6 @@
+# Talos reference override – use with: docker compose -f ../../docker-compose.yml -f docker-compose.override.yml up -d
+# Run from examples/talos/ or project root.
+services:
+  inferhud-gpu-exporter:
+    environment:
+      - INFERHUD_HOST=talos
