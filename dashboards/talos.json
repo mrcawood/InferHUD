@@ -111,7 +111,7 @@
     {
       "datasource": {"type": "prometheus", "uid": "prometheus"},
       "description": "When hwmon exposes fan1_input",
-      "fieldConfig": {"defaults": {"unit": "rpm", "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "overrides": []},
+      "fieldConfig": {"defaults": {"unit": "rpm", "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}}, "overrides": []},
       "gridPos": {"h": 4, "w": 4, "x": 0, "y": 4},
       "id": 11,
       "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "textMode": "value"},
@@ -122,7 +122,7 @@
     {
       "datasource": {"type": "prometheus", "uid": "prometheus"},
       "description": "Core clock when hwmon exposes freq1_input",
-      "fieldConfig": {"defaults": {"unit": "none", "decimals": 1, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "overrides": []},
+      "fieldConfig": {"defaults": {"unit": "none", "decimals": 1, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}}, "overrides": []},
       "gridPos": {"h": 4, "w": 4, "x": 4, "y": 4},
       "id": 12,
       "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "textMode": "value"},
@@ -133,12 +133,34 @@
     {
       "datasource": {"type": "prometheus", "uid": "prometheus"},
       "description": "Memory clock when hwmon exposes freq2_input",
-      "fieldConfig": {"defaults": {"unit": "none", "decimals": 1, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "overrides": []},
+      "fieldConfig": {"defaults": {"unit": "none", "decimals": 1, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}}, "overrides": []},
       "gridPos": {"h": 4, "w": 4, "x": 8, "y": 4},
       "id": 13,
       "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "textMode": "value"},
       "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_mem_clock_hz{gpu_index=\"0\",source!=\"stub\"}/1e6", "refId": "A"}],
       "title": "Mem (MHz)",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "Receive throughput (bytes/s), excl. loopback",
+      "fieldConfig": {"defaults": {"unit": "decBps", "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}}, "overrides": []},
+      "gridPos": {"h": 4, "w": 4, "x": 12, "y": 4},
+      "id": 14,
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "textMode": "value"},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "sum(rate(node_network_receive_bytes_total{device!=\"lo\",job=\"node\"}[1m]))", "refId": "A"}],
+      "title": "Network Rx",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "Transmit throughput (bytes/s), excl. loopback",
+      "fieldConfig": {"defaults": {"unit": "decBps", "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}}, "overrides": []},
+      "gridPos": {"h": 4, "w": 4, "x": 16, "y": 4},
+      "id": 15,
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "textMode": "value"},
+      "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "sum(rate(node_network_transmit_bytes_total{device!=\"lo\",job=\"node\"}[1m]))", "refId": "A"}],
+      "title": "Network Tx",
       "type": "stat"
     },
     {
@@ -185,6 +207,19 @@
       "options": {"legend": {"showLegend": true}},
       "targets": [{"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "inferhud_gpu_vram_used_bytes{gpu_index=\"0\",source!=\"stub\"}/inferhud_gpu_vram_total_bytes{gpu_index=\"0\",source!=\"stub\"}", "legendFormat": "VRAM", "refId": "A"}],
       "title": "VRAM Usage (24h)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "Bps"}, "overrides": []},
+      "gridPos": {"h": 8, "w": 24, "x": 0, "y": 24},
+      "id": 16,
+      "options": {"legend": {"showLegend": true}},
+      "targets": [
+        {"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "sum(rate(node_network_receive_bytes_total{device!=\"lo\",job=\"node\"}[5m]))", "legendFormat": "Rx", "refId": "A"},
+        {"datasource": {"type": "prometheus", "uid": "prometheus"}, "expr": "sum(rate(node_network_transmit_bytes_total{device!=\"lo\",job=\"node\"}[5m]))", "legendFormat": "Tx", "refId": "B"}
+      ],
+      "title": "Network (24h)",
       "type": "timeseries"
     }
   ],

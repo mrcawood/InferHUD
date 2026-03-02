@@ -9,7 +9,8 @@ scrape_configs:
 
   - job_name: "node"
     static_configs:
-      - targets: ["node-exporter:9100"]
+      # node-exporter uses network_mode: host; target from NODE_EXPORTER_TARGET env
+      - targets: ["__NODE_EXPORTER_TARGET__"]
 
   - job_name: "inferhud-gpu"
     scrape_interval: 2s

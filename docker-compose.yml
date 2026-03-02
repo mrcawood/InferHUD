@@ -2,12 +2,20 @@ services:
   prometheus:
     image: prom/prometheus:v2.47.2
     container_name: inferhud-prometheus
+    environment:
+      - NODE_EXPORTER_TARGET=${NODE_EXPORTER_TARGET:-host.docker.internal:9100}
+      - PROMETHEUS_RETENTION=${PROMETHEUS_RETENTION:-30d}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
     command:
-      - --config.file=/etc/prometheus/prometheus.yml
-      - --storage.tsdb.retention.time=${PROMETHEUS_RETENTION:-30d}
-      - --web.enable-lifecycle
+      - sh
+      - -c
+      - |
+        T=$${NODE_EXPORTER_TARGET:-host.docker.internal:9100}
+        sed "s|__NODE_EXPORTER_TARGET__|$$T|g" /etc/prometheus/prometheus.yml > /tmp/prometheus.yml
+        exec /bin/prometheus --config.file=/tmp/prometheus.yml --storage.tsdb.retention.time=$${PROMETHEUS_RETENTION:-30d} --web.enable-lifecycle
     ports:
       - "9090:9090"
     restart: unless-stopped
@@ -32,12 +40,11 @@ services:
   node-exporter:
     image: prom/node-exporter:v1.6.1
     container_name: inferhud-node-exporter
+    network_mode: host
     command:
       - --path.rootfs=/host
     volumes:
       - /:/host:ro,rslave
-    ports:
-      - "9100:9100"
     restart: unless-stopped
 
   inferhud-gpu-exporter:

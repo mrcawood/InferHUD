@@ -60,6 +60,14 @@ Grafana runs on **port 3001** (`GRAFANA_PORT=3001`) to avoid collisions with oth
 - Wait 1–2 scrape cycles (GPU scrape interval: 2s).
 - Use Host variable “All” if `talos` does not appear (e.g. different hostname).
 
+### Network panels show "No data"
+
+node_exporter uses `network_mode: host` to report host interface stats. If Prometheus can't reach it:
+
+1. **Check target**: http://localhost:9090/targets — is the node job UP?
+2. **Override target**: Add to `.env`: `NODE_EXPORTER_TARGET=192.168.x.x:9100` (use your host's IP, e.g. from `ip addr show` or `hostname -I`).
+3. **Restart**: `docker compose down && docker compose up -d`
+
 ## Files
 
 | File | Purpose |

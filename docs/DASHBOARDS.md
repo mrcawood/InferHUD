@@ -17,8 +17,8 @@ Provisioned Grafana dashboards (loaded from `dashboards/`) and how to use them.
 The **Talos** dashboard is the recommended entry point for single-GPU reference deployments (e.g. AMD 7900 XTX on Talos). It provides:
 
 - **Row 1**: Stat panels — Util, Temp, Power (W), Power % TDP, VRAM %, VRAM Used / 24 GiB
-- **Row 2**: Optional Fan (RPM), Core (MHz), Mem (MHz) when hwmon exposes them
-- **Rows 3–4**: Separate 24h time-series — Util, Temp, Power, VRAM
+- **Row 2**: Optional Fan (RPM), Core (MHz), Mem (MHz) when hwmon exposes them; Network Rx, Network Tx (bits/s from node_exporter)
+- **Rows 3–5**: Separate 24h time-series — Util, Temp, Power, VRAM, Network (Rx + Tx)
 - Fixed `gpu_index="0"`; no Host/GPU variables
 - Semantic thresholds: VRAM green &lt;70%, yellow 70–85%, red &gt;85%; Temp green &lt;75°C, yellow 75–85°C, red &gt;85°C; Power % green &lt;80%, yellow 80–90%, red &gt;90%
 
