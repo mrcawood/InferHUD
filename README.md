@@ -17,10 +17,12 @@ For an AMD RDNA3 GPU (e.g. 7900 XTX):
 cp examples/talos/.env.example .env
 # Edit .env: set GRAFANA_ADMIN_PASSWORD
 
-# 2. Start the stack
+# 2. (Linux) For network panels, add NODE_EXPORTER_TARGET=HOST_IP:9100 to .env (use hostname -I)
+
+# 3. Start the stack
 docker compose -f docker-compose.yml -f examples/talos/docker-compose.override.yml up -d
 
-# 3. Open Grafana
+# 4. Open Grafana
 # http://localhost:3001 — Dashboards → InferHUD → InferHUD Talos
 ```
 

@@ -94,10 +94,20 @@ class AmdSysfsCollector(BaseCollector):
             fan_rpm = self._read_int(hwmon_path / "fan1_input")
             if fan_rpm is not None:
                 out["fan_speed_rpm"] = float(fan_rpm)
+            # Clocks: hwmon fallback when pp_dpm not available
             for fname, key in [("freq1_input", "core_clock_hz"), ("freq2_input", "mem_clock_hz")]:
-                hz = self._read_int(hwmon_path / fname)
-                if hz is not None:
-                    out[key] = float(hz)
+                if key not in out:
+                    hz = self._read_int(hwmon_path / fname)
+                    if hz is not None:
+                        out[key] = float(hz)
+
+        # pp_dpm_sclk / pp_dpm_mclk: DPM state clocks (more reliable on RDNA3)
+        sclk_hz = self._parse_pp_dpm_current(base / "pp_dpm_sclk")
+        if sclk_hz is not None:
+            out["core_clock_hz"] = sclk_hz
+        mclk_hz = self._parse_pp_dpm_current(base / "pp_dpm_mclk")
+        if mclk_hz is not None:
+            out["mem_clock_hz"] = mclk_hz
 
         return out
 
@@ -116,6 +126,27 @@ class AmdSysfsCollector(BaseCollector):
         try:
             if path.exists():
                 return int(path.read_text().strip())
+        except (OSError, ValueError):
+            pass
+        return None
+
+    def _parse_pp_dpm_current(self, path: Path) -> float | None:
+        """Parse pp_dpm_sclk or pp_dpm_mclk, return current level freq in Hz. E.g. '1: 456Mhz *' -> 456e6."""
+        try:
+            if not path.exists():
+                return None
+            text = path.read_text()
+            # Find line with * (current DPM level), e.g. "1: 456Mhz *" or "2: 2371Mhz *"
+            for line in text.strip().splitlines():
+                if " *" in line or "*" in line[-2:]:
+                    # Parse "N: XXXMhz *" -> XXX in MHz
+                    parts = line.split(":")
+                    if len(parts) >= 2:
+                        right = parts[1].strip().replace("*", "").strip()
+                        mhz_str = right.split()[0] if right else ""
+                        if mhz_str and mhz_str.endswith("Mhz"):
+                            mhz = int(mhz_str[:-3])
+                            return float(mhz * 1_000_000)
         except (OSError, ValueError):
             pass
         return None

@@ -144,7 +144,7 @@
     {
       "datasource": {"type": "prometheus", "uid": "prometheus"},
       "description": "Receive throughput (bytes/s), excl. loopback",
-      "fieldConfig": {"defaults": {"unit": "decBps", "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}}, "overrides": []},
+      "fieldConfig": {"defaults": {"unit": "si:B/s", "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}}, "overrides": []},
       "gridPos": {"h": 4, "w": 4, "x": 12, "y": 4},
       "id": 14,
       "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "textMode": "value"},
@@ -155,7 +155,7 @@
     {
       "datasource": {"type": "prometheus", "uid": "prometheus"},
       "description": "Transmit throughput (bytes/s), excl. loopback",
-      "fieldConfig": {"defaults": {"unit": "decBps", "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}}, "overrides": []},
+      "fieldConfig": {"defaults": {"unit": "si:B/s", "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}}, "overrides": []},
       "gridPos": {"h": 4, "w": 4, "x": 16, "y": 4},
       "id": 15,
       "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "textMode": "value"},
@@ -211,7 +211,7 @@
     },
     {
       "datasource": {"type": "prometheus", "uid": "prometheus"},
-      "fieldConfig": {"defaults": {"unit": "Bps"}, "overrides": []},
+      "fieldConfig": {"defaults": {"unit": "si:B/s"}, "overrides": []},
       "gridPos": {"h": 8, "w": 24, "x": 0, "y": 24},
       "id": 16,
       "options": {"legend": {"showLegend": true}},
