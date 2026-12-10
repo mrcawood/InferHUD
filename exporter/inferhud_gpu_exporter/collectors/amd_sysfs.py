@@ -52,12 +52,12 @@ class AmdSysfsCollector(BaseCollector):
 
     def _get_pci_bus_id(self, device_dir: Path) -> str:
         """Extract PCI bus ID from device path (e.g. 0000:03:00.0)."""
+        pci_re = re.compile(r"^\d{4}:\d{2}:\d{2}\.\d$")
         try:
             real = device_dir.resolve()
-            # Path like .../0000:03:00.0/...
-            for part in real.parts:
-                if re.match(r"^\d{4}:\d{2}:\d{2}\.\d$", part):
-                    return part
+            pci_parts = [part for part in real.parts if pci_re.match(part)]
+            if pci_parts:
+                return pci_parts[-1]
         except (OSError, ValueError):
             pass
         return "unknown"

@@ -36,3 +36,25 @@ def test_missing_metrics_omitted():
     c = AmdSysfsCollector(sysfs_root="/nonexistent")
     devices = c.discover()
     assert len(devices) == 0
+
+
+def test_pci_bus_id_nested_bridge_path_uses_endpoint():
+    """DRM symlink through an upstream bridge must label the GPU endpoint."""
+    c = AmdSysfsCollector(sysfs_root=str(FIXTURES))
+    devices = [d for d in c.discover() if d.device_path.endswith("card1/device")]
+    assert devices
+    assert devices[0].pci_bus_id == "0000:03:00.0"
+
+
+def test_pci_bus_id_single_endpoint_path():
+    """A direct endpoint path still returns that PCI address."""
+    c = AmdSysfsCollector(sysfs_root=str(FIXTURES))
+    device_dir = FIXTURES / "class" / "drm" / "card2" / "device"
+    assert c._get_pci_bus_id(device_dir) == "0000:03:00.0"
+
+
+def test_pci_bus_id_non_pci_path_returns_unknown():
+    """Paths without PCI address components keep the unknown label."""
+    c = AmdSysfsCollector(sysfs_root=str(FIXTURES))
+    device_dir = FIXTURES / "class" / "drm" / "card0" / "device"
+    assert c._get_pci_bus_id(device_dir) == "unknown"
